@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sudharshan Reddyam — Full Stack Engineering Leader</title>
+<meta name="description" content="Sudharshan Reddyam — Full Stack Engineering Leader. 13+ years building and scaling web platforms across frontend, backend and cloud." />
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Dark is the default look for this page */
+    --bg:#0E1116;
+    --surface:#151A21;
+    --ink:#EAEEF2;
+    --muted:#8C98A4;
+    --line:#262E38;
+    --accent:#6E8CFF;
+    --accent-soft:#1B2340;
+    --sidebar-w:300px;
+  }
+  :root[data-theme="light"]{
+    --bg:#F3F5F7;
+    --surface:#FFFFFF;
+    --ink:#12181F;
+    --muted:#5B6670;
+    --line:#D7DEE4;
+    --accent:#2F5EFF;
+    --accent-soft:#E7ECFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .layout{display:flex;max-width:1200px;margin:0 auto;min-height:100vh;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:var(--sidebar-w);
+    flex-shrink:0;
+    padding:56px 36px 36px;
+    border-right:1px solid var(--line);
+    position:sticky;
+    top:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .sb-avatar{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--line);
+    margin-bottom:18px;
+    display:block;
+  }
+  .sb-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:1.55rem;
+    letter-spacing:-0.01em;
+    margin:0 0 6px;
+  }
+  .sb-role{
+    color:var(--muted);
+    font-size:0.92rem;
+    margin:0 0 18px;
+    line-height:1.45;
+  }
+  .sb-accent-rule{
+    width:40px;height:3px;background:var(--accent);border:0;margin:0 0 22px;border-radius:1px;
+  }
+  .sb-nav{list-style:none;margin:0 0 auto;padding:0;}
+  .sb-nav li{margin-bottom:2px;}
+  .sb-nav a{
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+    color:var(--ink);
+    font-size:0.9rem;
+    padding:7px 8px;
+    border-radius:4px;
+    text-decoration:none;
+  }
+  .sb-nav a:hover{background:var(--accent-soft);text-decoration:none;}
+  .sb-nav a.active{color:var(--accent);font-weight:500;}
+  .sb-nav .idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--muted);
+    width:16px;
+  }
+  .sb-nav a.active .idx{color:var(--accent);}
+  .sb-contact{
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .sb-contact a{
+    font-size:0.86rem;
+    color:var(--muted);
+  }
+  .sb-contact a:hover{color:var(--accent);}
+  .theme-toggle{
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--muted);
+    background:none;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:6px 10px;
+    cursor:pointer;
+    width:fit-content;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- Mobile top bar ---------- */
+  .mobile-bar{display:none;}
+
+  /* ---------- Main ---------- */
+  main{flex:1;min-width:0;padding:56px 56px 80px;}
+
+  .hero{margin-bottom:56px;}
+  .hero h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(2rem, 3.6vw, 2.75rem);
+    line-height:1.12;
+    letter-spacing:-0.015em;
+    margin:0 0 14px;
+    max-width:14ch;
+  }
+  .hero p.lede{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:62ch;
+    margin:0 0 30px;
+  }
+  .stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:34px;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .stat .n{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.5rem;
+    color:var(--accent);
+    display:block;
+  }
+  .stat .l{
+    font-size:0.82rem;
+    color:var(--muted);
+  }
+
+  section{margin-bottom:60px;scroll-margin-top:30px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem;
+    margin:0;
+    font-weight:600;
+  }
+  .section-head .rule{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .summary p{max-width:72ch;color:var(--ink);}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:5px;top:6px;bottom:6px;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item{position:relative;padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-26px;top:5px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--surface);
+    border:2px solid var(--accent);
+  }
+  .tl-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px 20px;
+    margin-bottom:3px;
+  }
+  .tl-role{font-weight:600;font-size:1.02rem;}
+  .tl-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .tl-org{
+    color:var(--muted);
+    font-size:0.92rem;
+    margin:0 0 10px;
+  }
+  .tl-item ul{margin:0 0 10px;padding-left:18px;}
+  .tl-item li{margin-bottom:5px;font-size:0.94rem;}
+  .tl-stack{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--muted);
+    line-height:1.7;
+  }
+
+  /* ---------- Skills ---------- */
+  .skill-group{margin-bottom:18px;}
+  .skill-group h3{
+    font-size:0.85rem;
+    font-weight:600;
+    margin:0 0 10px;
+    color:var(--muted);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    color:var(--ink);
+    background:var(--surface);
+  }
+
+  /* ---------- Certs / Education ---------- */
+  .flat-list{list-style:none;margin:0;padding:0;}
+  .flat-list li{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .flat-list li:last-child{border-bottom:0;}
+  .flat-list .meta{color:var(--muted);font-size:0.86rem;font-family:'IBM Plex Mono', monospace;white-space:nowrap;}
+
+  /* ---------- Contact ---------- */
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;}
+  .contact-row a{
+    font-size:0.92rem;
+    padding:9px 16px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    color:var(--ink);
+  }
+  .contact-row a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+  .contact-row a.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .contact-row a.primary:hover{opacity:0.9;color:#fff;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding-top:22px;
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+
+  @media (max-width:860px){
+    .layout{flex-direction:column;}
+    .sidebar{
+      display:none;
+    }
+    .mobile-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:var(--bg);
+      border-bottom:1px solid var(--line);
+      padding:16px 20px;
+    }
+    .mb-id{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .mb-avatar{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      object-fit:cover;
+      border:1px solid var(--line);
+      display:block;
+    }
+    .mobile-bar .mb-name{
+      font-family:'Space Grotesk', sans-serif;
+      font-weight:700;
+      font-size:1.05rem;
+    }
+    .mobile-bar button{
+      font-family:'IBM Plex Mono', monospace;
+      font-size:0.75rem;
+      background:none;
+      border:1px solid var(--line);
+      border-radius:4px;
+      padding:6px 10px;
+      color:var(--ink);
+    }
+    main{padding:36px 22px 60px;}
+    .hero h1{max-width:none;}
+    .stats{gap:22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <span class="mb-id">
+    <img class="mb-avatar" src="../img/headshot.jpg" alt="Portrait of Sudharshan Reddyam" width="32" height="32">
+    <span class="mb-name">Sudharshan Reddyam</span>
+  </span>
+  <button id="themeToggleMobile" type="button">Theme</button>
+</div>
+
+<div class="layout">
+
+  <aside class="sidebar" aria-label="Primary">
+    <img class="sb-avatar" src="../img/headshot.jpg" alt="Portrait of Sudharshan Reddyam" width="76" height="76">
+    <div class="sb-name">Sudharshan Reddyam</div>
+    <p class="sb-role">Full Stack Engineering Leader<br>Frisco, TX</p>
+    <hr class="sb-accent-rule">
+    <ul class="sb-nav" id="sideNav">
+      <li><a href="#summary"><span class="idx">01</span>Summary</a></li>
+      <li><a href="#experience"><span class="idx">02</span>Experience</a></li>
+      <li><a href="#skills"><span class="idx">03</span>Skills</a></li>
+      <li><a href="#credentials"><span class="idx">04</span>Credentials</a></li>
+      <li><a href="#contact"><span class="idx">05</span>Contact</a></li>
+    </ul>
+    <div class="sb-contact">
+      <a href="mailto:sudharshan.ui@gmail.com">sudharshan.ui@gmail.com</a>
+      <a href="https://linkedin.com/in/sudharshanredyam" target="_blank" rel="noopener">linkedin.com/in/sudharshanredyam</a>
+      <a href="https://github.com/sudharshanreddyam" target="_blank" rel="noopener">github.com/sudharshanreddyam</a>
+    </div>
+    <button class="theme-toggle" id="themeToggleDesktop" type="button">Switch to light</button>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <h1>Building the software that runs real systems, and the teams that build it.</h1>
+      <p class="lede">13+ years designing, building and scaling web platforms across frontend, backend and cloud — from leading an 8-engineer frontend team to architecting real-time, event-driven systems at Fidelity, Google and Ericsson.</p>
+      <div class="stats">
+        <div class="stat"><span class="n">13+</span><span class="l">years in engineering</span></div>
+        <div class="stat"><span class="n">8</span><span class="l">engineers led directly</span></div>
+        <div class="stat"><span class="n">12</span><span class="l">companies &amp; platforms shipped</span></div>
+        <div class="stat"><span class="n">React / Angular / Node</span><span class="l">primary stack</span></div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="section-head"><h2>Summary</h2><div class="rule"></div></div>
+      <div class="summary">
+        <p>Full stack engineering leader with experience designing, building, and scaling web platforms across frontend, backend, and cloud layers. Directed a frontend development team of 8 engineers at Walmart, served as Technical Lead and resource manager owning end-to-end frontend architecture at Google, and mentored engineers across multiple organizations — coaching career growth and certifications — while remaining a hands-on individual contributor in architecture, code, and delivery. Contributes to technical design and architecture proposals across teams, and profiles and optimizes application performance with Lighthouse and Angular DevTools. Deep expertise in TypeScript, React, and Angular on the frontend, paired with Node.js, Java Spring Boot, and Micronaut backend systems, RESTful/GraphQL APIs, and event-driven, real-time architectures — Kafka, SQS, Artemis, WebSocket, RabbitMQ — that connect user-facing applications to distributed and third-party systems. Enforces delivery quality through policy-as-code governance (OPA), automated end-to-end coverage (Playwright), and full-stack observability (OpenTelemetry, Grafana, Datadog, Splunk), including defining code-quality and review standards for AI-assisted development with GitHub Copilot and MCP-based tooling. Comfortable partnering closely with product, backend, and infrastructure teams, driving the full software development lifecycle in Agile/Scrum environments.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head"><h2>Experience</h2><div class="rule"></div></div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Full Stack Engineer — Technical Lead Contributor</span><span class="tl-date">Oct 2023 — Present</span></div>
+          <p class="tl-org">Fidelity Investments, Frisco, TX</p>
+          <ul>
+            <li>Hands-on technical lead on enterprise applications, architecting solutions in Angular 19 and an NX monorepo while guiding frontend standards for the team.</li>
+            <li>Architected an event-driven ingestion pipeline on Java Micronaut services on AWS EKS: events from Salesforce, SQS, Artemis, and Kafka are consumed, forwarded through internal queues to downstream Micronaut services, and persisted through a CRUD API layer.</li>
+            <li>Enforced policy-as-code (OPA) in delivery pipelines and built end-to-end UI coverage with Playwright, turning manual review gates into automated, enforced standards.</li>
+            <li>Instrumented services with OpenTelemetry and built tracing/performance dashboards in Grafana, Datadog, and Splunk for real-time production observability.</li>
+            <li>Defined code-quality and governance gates — including review and coverage standards for AI-assisted code generated with GitHub Copilot and MCP-based tooling.</li>
+            <li>Built GraphQL APIs and NestJS/Spring Boot services for B2B partner integrations; stood up Jenkins/Groovy CI/CD pipelines across the SDLC.</li>
+          </ul>
+          <p class="tl-stack">Angular 19 · NX Monorepo · Java · Micronaut · Spring Boot · NestJS · GraphQL · AWS EKS · Kafka · SQS · Artemis · OPA · Playwright · OpenTelemetry · Grafana · Datadog · Splunk · Jenkins · GitHub Copilot · MCP</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Senior Software Engineer — Full Stack</span><span class="tl-date">Apr 2023 — Sep 2023</span></div>
+          <p class="tl-org">American Tire Distributors, Charlotte, NC</p>
+          <ul>
+            <li>Owned architecture for Angular 14+ applications on a Java Spring Boot backend, end to end.</li>
+            <li>Raised code quality through Jest/JUnit test coverage and enforced clean-code practices via review and mentoring.</li>
+          </ul>
+          <p class="tl-stack">Angular 14+ · Java · Spring Boot · REST · Jest · JUnit · AWS</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Technical Lead Engineer</span><span class="tl-date">Oct 2020 — Mar 2023</span></div>
+          <p class="tl-org">Google, Flow Maker Project</p>
+          <ul>
+            <li>Served as Technical Lead and resource manager for the frontend team, owning end-to-end frontend architecture decisions and allocating engineering resources across sprints.</li>
+            <li>Built enterprise-scale Angular applications with NgRx state management for large, long-lived codebases.</li>
+            <li>Partnered on architecture and technical design for new features, contributing to design proposals reviewed with backend and platform teams.</li>
+            <li>Profiled and optimized frontend performance using Lighthouse and Angular DevTools, addressing load-time and rendering bottlenecks.</li>
+            <li>Designed Node.js/Express microservices on Docker and Kubernetes with RabbitMQ for async service communication.</li>
+            <li>Mentored engineers on the team, coaching career growth and encouraging relevant certifications.</li>
+          </ul>
+          <p class="tl-stack">Angular · NgRx · Node.js · Docker · Kubernetes · RabbitMQ · Kafka · AWS · Lighthouse · Angular DevTools</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Oct 2019 — Sep 2020</span></div>
+          <p class="tl-org">Google, BizApps Project</p>
+          <ul>
+            <li>Designed Node.js/Express microservices and configured AWS Lambda/API Gateway for serverless request handling.</li>
+          </ul>
+          <p class="tl-stack">Angular · TypeScript · Node.js · AWS Lambda · API Gateway</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Dec 2018 — Sep 2019</span></div>
+          <p class="tl-org">Ericsson MediaKind, TV Platforms &amp; Media</p>
+          <ul>
+            <li>Implemented SSO/JWT authentication and closed CSRF/XSS/DOS vulnerabilities on media platform applications.</li>
+          </ul>
+          <p class="tl-stack">TypeScript · Node.js · Backbone.js · Sass</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Nov 2016 — Nov 2018</span></div>
+          <p class="tl-org">bwin.com</p>
+          <ul>
+            <li>Architected integration patterns for a casino gaming platform, bringing multiple third-party games onto the host platform over persistent WebSocket connections.</li>
+          </ul>
+          <p class="tl-stack">AngularJS · Node.js · WebSocket</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Senior Software Engineer — Lead Developer</span><span class="tl-date">Jan 2017 — Sep 2017</span></div>
+          <p class="tl-org">pobyt.co</p>
+          <ul>
+            <li>Architected and built a hotel-booking mobile app end to end, integrating Maps, push notifications and multiple payment gateways.</li>
+          </ul>
+          <p class="tl-stack">Ionic 2 · Angular 2 · TypeScript · Firebase</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-head"><span class="tl-role">Project Lead</span><span class="tl-date">Apr 2012 — Sep 2015</span></div>
+          <p class="tl-org">Walmart, E-Survey Platform</p>
+          <ul>
+            <li>Led a frontend development team of 8 engineers, owning sprint priorities, resource allocation and release quality.</li>
+            <li>Delivered an enterprise survey platform on the Dimensions framework supporting business-intelligence workflows.</li>
+          </ul>
+          <p class="tl-stack">jQuery · Dimensions · CI/CD</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><h2>Skills</h2><div class="rule"></div></div>
+
+      <div class="skill-group">
+        <h3>Leadership &amp; architecture</h3>
+        <div class="tags">
+          <span class="tag">Technical Leadership</span><span class="tag">Resource Management</span>
+          <span class="tag">Architecture &amp; Design Proposals</span><span class="tag">Engineer Mentorship</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Performance</h3>
+        <div class="tags">
+          <span class="tag">Lighthouse</span><span class="tag">Angular DevTools</span>
+          <span class="tag">Load-time &amp; Rendering Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Angular 19</span>
+          <span class="tag">RxJS</span><span class="tag">NgRx</span><span class="tag">Redux Toolkit</span>
+          <span class="tag">Tailwind CSS</span><span class="tag">SCSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">NestJS</span>
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Micronaut</span>
+          <span class="tag">GraphQL</span><span class="tag">REST APIs</span><span class="tag">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Event-driven &amp; messaging</h3>
+        <div class="tags">
+          <span class="tag">Kafka</span><span class="tag">Amazon SQS</span><span class="tag">Apache Artemis</span>
+          <span class="tag">Salesforce Platform Events</span><span class="tag">WebSocket</span><span class="tag">RabbitMQ</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; cloud</h3>
+        <div class="tags">
+          <span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">AWS EKS</span>
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Firebase</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Policy-as-code &amp; governance</h3>
+        <div class="tags">
+          <span class="tag">OPA (Open Policy Agent)</span><span class="tag">Conftest</span><span class="tag">CI/CD policy gates</span>
+          <span class="tag">Code-quality enforcement</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Observability</h3>
+        <div class="tags">
+          <span class="tag">OpenTelemetry</span><span class="tag">Grafana</span><span class="tag">Datadog</span>
+          <span class="tag">Splunk</span><span class="tag">Distributed tracing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Testing &amp; delivery</h3>
+        <div class="tags">
+          <span class="tag">Playwright</span><span class="tag">Jest</span><span class="tag">Cypress</span>
+          <span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Agile / Scrum</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI-assisted engineering</h3>
+        <div class="tags">
+          <span class="tag">GitHub Copilot</span><span class="tag">MCP (Model Context Protocol)</span>
+          <span class="tag">AI-code review standards</span><span class="tag">Coverage-based verification</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-head"><h2>Credentials</h2><div class="rule"></div></div>
+      <ul class="flat-list">
+        <li><span>Graph Developer — Associate</span></li>
+        <li><span>Architecting with Google Compute Engine</span></li>
+        <li><span>Oracle Certified Java Professional</span></li>
+        <li><span>Bachelor of Technology, Jawaharlal Nehru Technological University</span><span class="meta">2011</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><h2>Contact</h2><div class="rule"></div></div>
+      <p style="color:var(--muted);max-width:60ch;">Open to full stack and engineering-leadership roles. The fastest way to reach me is email.</p>
+      <div class="contact-row">
+        <a class="primary" href="mailto:sudharshan.ui@gmail.com">Email me</a>
+        <a href="https://linkedin.com/in/sudharshanredyam" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sudharshanreddyam" target="_blank" rel="noopener">GitHub</a>
+        <a href="../resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Sudharshan Reddyam. Built by hand, hosted on GitHub Pages.
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle. Dark is the page default; "light" is the only explicit
+  // override, persisted per-viewer only (safe no-op if storage is blocked).
+  function applyTheme(mode){
+    if(mode === 'light'){
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    var label = mode === 'light' ? 'Switch to dark' : 'Switch to light';
+    var btn1 = document.getElementById('themeToggleDesktop');
+    if(btn1) btn1.textContent = label;
+  }
+  function currentMode(){
+    try { return localStorage.getItem('theme'); } catch(e){ return null; }
+  }
+  function toggleTheme(){
+    var mode = currentMode();
+    var next = mode === 'light' ? null : 'light';
+    try {
+      if(next){ localStorage.setItem('theme', next); } else { localStorage.removeItem('theme'); }
+    } catch(e){}
+    applyTheme(next);
+  }
+  try { applyTheme(currentMode()); } catch(e){}
+  var dBtn = document.getElementById('themeToggleDesktop');
+  var mBtn = document.getElementById('themeToggleMobile');
+  if(dBtn) dBtn.addEventListener('click', toggleTheme);
+  if(mBtn) mBtn.addEventListener('click', toggleTheme);
+
+  // Active nav highlight
+  var sections = ['summary','experience','skills','credentials','contact'].map(function(id){
+    return document.getElementById(id);
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
+  function onScroll(){
+    var pos = window.scrollY + 120;
+    var activeId = sections[0] ? sections[0].id : null;
+    sections.forEach(function(sec){
+      if(sec && sec.offsetTop <= pos) activeId = sec.id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+    });
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>

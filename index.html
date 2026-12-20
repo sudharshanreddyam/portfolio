@@ -1,641 +1,468 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sudharshan Reddyam — Full Stack Engineering Leader</title>
-<meta name="description" content="Sudharshan Reddyam — Full Stack Engineering Leader. 13+ years building and scaling web platforms across frontend, backend and cloud." />
-<link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudharshan Reddyam</title>
+<meta name="description" content="Sudharshan Reddyam. Not a coder, not a developer, mostly a vibe coder now.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sudharshan Reddyam">
+<meta property="og:description" content="Not a coder, not a developer, mostly a vibe coder now.">
+<meta property="og:image" content="https://sudharshanreddyam.github.io/portfolio/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SReddyam">
+<meta name="twitter:image" content="https://sudharshanreddyam.github.io/portfolio/img/og.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#05060b">
 <style>
-  :root{
-    /* Dark is the default look for this page */
-    --bg:#0E1116;
-    --surface:#151A21;
-    --ink:#EAEEF2;
-    --muted:#8C98A4;
-    --line:#262E38;
-    --accent:#6E8CFF;
-    --accent-soft:#1B2340;
-    --sidebar-w:300px;
+  :root {
+    --bg: #05060b;
+    --bg2: #0a0d18;
+    --ink: #e6f1ff;
+    --dim: #8a97b4;
+    --cyan: #00e5ff;
+    --mag: #ff2bd6;
+    --lime: #a6ff00;
+    --line: rgba(0, 229, 255, .18);
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  :root[data-theme="light"]{
-    --bg:#F3F5F7;
-    --surface:#FFFFFF;
-    --ink:#12181F;
-    --muted:#5B6670;
-    --line:#D7DEE4;
-    --accent:#2F5EFF;
-    --accent-soft:#E7ECFF;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--accent);text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
-  .layout{display:flex;max-width:1200px;margin:0 auto;min-height:100vh;}
-
-  /* ---------- Sidebar ---------- */
-  .sidebar{
-    width:var(--sidebar-w);
-    flex-shrink:0;
-    padding:56px 36px 36px;
-    border-right:1px solid var(--line);
-    position:sticky;
-    top:0;
-    height:100vh;
-    display:flex;
-    flex-direction:column;
+  /* ---------- parallax layers ---------- */
+  .layers { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .layer { position: absolute; inset: -20%; will-change: transform; }
+  #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .glow {
+    background:
+      radial-gradient(40vmax 40vmax at 20% 30%, rgba(0, 229, 255, .16), transparent 60%),
+      radial-gradient(35vmax 35vmax at 80% 70%, rgba(255, 43, 214, .14), transparent 60%),
+      radial-gradient(25vmax 25vmax at 60% 15%, rgba(166, 255, 0, .06), transparent 60%);
+    filter: blur(10px);
   }
-  .sb-avatar{
-    width:76px;
-    height:76px;
-    border-radius:50%;
-    object-fit:cover;
-    border:2px solid var(--line);
-    margin-bottom:18px;
-    display:block;
+  .grid-wrap { inset: auto -50% -10% -50%; height: 70vh; perspective: 420px; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: rotateX(72deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+    animation: gridmove 4s linear infinite;
   }
-  .sb-name{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:1.55rem;
-    letter-spacing:-0.01em;
-    margin:0 0 6px;
+  @keyframes gridmove { to { background-position: 0 60px, 0 0; } }
+  .shapes span {
+    position: absolute; border: 1px solid var(--cyan); opacity: .35;
+    box-shadow: 0 0 18px rgba(0, 229, 255, .35);
   }
-  .sb-role{
-    color:var(--muted);
-    font-size:0.92rem;
-    margin:0 0 18px;
-    line-height:1.45;
-  }
-  .sb-accent-rule{
-    width:40px;height:3px;background:var(--accent);border:0;margin:0 0 22px;border-radius:1px;
-  }
-  .sb-nav{list-style:none;margin:0 0 auto;padding:0;}
-  .sb-nav li{margin-bottom:2px;}
-  .sb-nav a{
-    display:flex;
-    gap:10px;
-    align-items:baseline;
-    color:var(--ink);
-    font-size:0.9rem;
-    padding:7px 8px;
-    border-radius:4px;
-    text-decoration:none;
-  }
-  .sb-nav a:hover{background:var(--accent-soft);text-decoration:none;}
-  .sb-nav a.active{color:var(--accent);font-weight:500;}
-  .sb-nav .idx{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    color:var(--muted);
-    width:16px;
-  }
-  .sb-nav a.active .idx{color:var(--accent);}
-  .sb-contact{
-    padding-top:20px;
-    border-top:1px solid var(--line);
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-  }
-  .sb-contact a{
-    font-size:0.86rem;
-    color:var(--muted);
-  }
-  .sb-contact a:hover{color:var(--accent);}
-  .theme-toggle{
-    margin-top:18px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    color:var(--muted);
-    background:none;
-    border:1px solid var(--line);
-    border-radius:4px;
-    padding:6px 10px;
-    cursor:pointer;
-    width:fit-content;
-  }
-  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
-
-  /* ---------- Mobile top bar ---------- */
-  .mobile-bar{display:none;}
-
-  /* ---------- Main ---------- */
-  main{flex:1;min-width:0;padding:56px 56px 80px;}
-
-  .hero{margin-bottom:56px;}
-  .hero h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:clamp(2rem, 3.6vw, 2.75rem);
-    line-height:1.12;
-    letter-spacing:-0.015em;
-    margin:0 0 14px;
-    max-width:14ch;
-  }
-  .hero p.lede{
-    color:var(--muted);
-    font-size:1.05rem;
-    max-width:62ch;
-    margin:0 0 30px;
-  }
-  .stats{
-    display:flex;
-    flex-wrap:wrap;
-    gap:34px;
-    padding-top:26px;
-    border-top:1px solid var(--line);
-  }
-  .stat .n{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.5rem;
-    color:var(--accent);
-    display:block;
-  }
-  .stat .l{
-    font-size:0.82rem;
-    color:var(--muted);
+  .shapes span:nth-child(1) { width: 120px; height: 120px; left: 18%; top: 28%; transform: rotate(45deg); animation: float 9s ease-in-out infinite; }
+  .shapes span:nth-child(2) { width: 70px; height: 70px; left: 76%; top: 22%; border-color: var(--mag); box-shadow: 0 0 18px rgba(255, 43, 214, .4); border-radius: 50%; animation: float 7s ease-in-out infinite reverse; }
+  .shapes span:nth-child(3) { width: 40px; height: 40px; left: 68%; top: 64%; transform: rotate(20deg); animation: float 11s ease-in-out infinite; }
+  .shapes span:nth-child(4) { width: 180px; height: 1px; left: 10%; top: 70%; border: 0; background: linear-gradient(90deg, transparent, var(--mag), transparent); opacity: .6; }
+  .shapes span:nth-child(5) { width: 1px; height: 160px; left: 86%; top: 45%; border: 0; background: linear-gradient(transparent, var(--cyan), transparent); opacity: .6; }
+  @keyframes float { 50% { translate: 0 -24px; } }
+  .scan {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
   }
 
-  section{margin-bottom:60px;scroll-margin-top:30px;}
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    margin-bottom:22px;
+  /* ---------- top bar ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px clamp(18px, 4vw, 48px);
+    font-family: var(--mono); font-size: 13px; letter-spacing: .08em;
+    background: linear-gradient(var(--bg), transparent);
   }
-  .section-head h2{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:1.3rem;
-    margin:0;
-    font-weight:600;
+  .brand { color: var(--cyan); }
+  .brand b { color: var(--mag); font-weight: 400; }
+  header nav { display: flex; gap: clamp(12px, 2.4vw, 28px); }
+  header nav a { color: var(--dim); position: relative; transition: color .2s; }
+  header nav a::after {
+    content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px;
+    background: var(--cyan); transition: right .25s;
   }
-  .section-head .rule{
-    flex:1;
-    height:1px;
-    background:var(--line);
+  header nav a:hover { color: var(--ink); }
+  header nav a:hover::after { right: 0; }
+
+  main { position: relative; z-index: 2; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 110px clamp(18px, 5vw, 64px) 80px;
+  }
+  .hero-inner {
+    max-width: 980px; width: 100%;
+    display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 64px); align-items: center;
+  }
+  .avatar {
+    --w: clamp(190px, 22vw, 280px);
+    width: var(--w); aspect-ratio: 2 / 3; position: relative;
+  }
+  .avatar .ring {
+    position: absolute; inset: -8px;
+    background: conic-gradient(from var(--a, 0deg), var(--cyan), var(--mag), var(--lime), var(--cyan));
+    clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    animation: hue 6s linear infinite;
+    filter: drop-shadow(0 0 14px rgba(0, 229, 255, .35));
+  }
+  .avatar .ring.b { display: none; }
+  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes hue { to { --a: 360deg; } }
+  .avatar .photo {
+    position: absolute; inset: 0; overflow: hidden; background: var(--bg2);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .avatar .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.05) contrast(1.05); }
+  .avatar .photo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,.12) 0 1px, transparent 1px 3px),
+      linear-gradient(to top, rgba(5,6,11,.55), transparent 40%);
+  }
+  .avatar .tag {
+    position: absolute; left: 12px; bottom: 12px; z-index: 2;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--cyan);
   }
 
-  .summary p{max-width:72ch;color:var(--ink);}
+  .kicker {
+    font-family: var(--mono); font-size: 13px; color: var(--cyan); letter-spacing: .14em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .kicker::before { content: ""; width: 8px; height: 8px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 10px var(--lime); animation: blink 1.6s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  h1 {
+    font-size: clamp(40px, 7vw, 84px); line-height: .95; font-weight: 800; letter-spacing: -.02em;
+    margin: 14px 0 20px; position: relative;
+  }
+  h1 .glitch { position: relative; display: inline-block; }
+  h1 .glitch::before, h1 .glitch::after {
+    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+  }
+  h1 .glitch::before { color: var(--cyan); transform: translate(2px, 0); clip-path: inset(0 0 60% 0); mix-blend-mode: screen; animation: g1 3.2s infinite steps(1); }
+  h1 .glitch::after { color: var(--mag); transform: translate(-2px, 0); clip-path: inset(55% 0 0 0); mix-blend-mode: screen; animation: g2 2.7s infinite steps(1); }
+  @keyframes g1 { 0%, 92%, 100% { transform: none; opacity: 0; } 93% { transform: translate(3px, -1px); opacity: 1; } 96% { transform: translate(-2px, 1px); opacity: 1; } }
+  @keyframes g2 { 0%, 88%, 100% { transform: none; opacity: 0; } 89% { transform: translate(-3px, 1px); opacity: 1; } 94% { transform: translate(2px, 0); opacity: 1; } }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--cyan), var(--mag));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .bio { color: var(--dim); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; max-width: 60ch; }
+  .bio strong { color: var(--ink); font-weight: 600; }
+  .bio s { text-decoration: none; position: relative; color: var(--dim); opacity: .7; }
+  .bio s::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 2px;
+    background: var(--mag); box-shadow: 0 0 8px var(--mag);
+    transform: scaleX(0); transform-origin: left; animation: strike .5s ease forwards;
+  }
+  .bio s:nth-of-type(1)::after { animation-delay: .9s; }
+  .bio s:nth-of-type(2)::after { animation-delay: 1.4s; }
+  @keyframes strike { to { transform: scaleX(1); } }
+  .bio .vibe {
+    background: linear-gradient(90deg, var(--cyan), var(--lime));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) { .bio s::after { transform: scaleX(1); } }
+  .typed { font-family: var(--mono); color: var(--lime); font-size: 14px; margin-top: 18px; min-height: 1.4em; }
+  .typed::after { content: "_"; animation: blink 1s steps(2) infinite; }
 
-  /* ---------- Timeline ---------- */
-  .timeline{position:relative;padding-left:26px;}
-  .timeline::before{
-    content:"";
-    position:absolute;
-    left:5px;top:6px;bottom:6px;
-    width:1px;
-    background:var(--line);
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    font-family: var(--mono); font-size: 14px; letter-spacing: .06em;
+    padding: 13px 20px; border: 1px solid var(--cyan); color: var(--cyan);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    position: relative; transition: color .2s, background .2s, box-shadow .2s;
   }
-  .tl-item{position:relative;padding-bottom:34px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:"";
-    position:absolute;
-    left:-26px;top:5px;
-    width:9px;height:9px;
-    border-radius:50%;
-    background:var(--surface);
-    border:2px solid var(--accent);
+  .btn:hover { background: var(--cyan); color: var(--bg); box-shadow: 0 0 24px rgba(0, 229, 255, .5); }
+  .btn.alt { border-color: var(--mag); color: var(--mag); }
+  .btn.alt:hover { background: var(--mag); color: var(--bg); box-shadow: 0 0 24px rgba(255, 43, 214, .5); }
+
+  .scroll-hint {
+    position: absolute; bottom: 26px; left: 50%; translate: -50% 0;
+    font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: .2em;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
-  .tl-head{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:space-between;
-    gap:8px 20px;
-    margin-bottom:3px;
+  .scroll-hint i { width: 1px; height: 36px; background: linear-gradient(var(--cyan), transparent); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { scale: 1 0; } 50% { scale: 1 1; } 100% { scale: 1 1; opacity: 0; } }
+
+  /* ---------- explore ---------- */
+  section.explore { padding: 60px clamp(18px, 5vw, 64px) 120px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .label { font-family: var(--mono); font-size: 13px; color: var(--mag); letter-spacing: .16em; margin-bottom: 14px; }
+  h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; margin-bottom: 40px; letter-spacing: -.01em; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    position: relative; padding: 30px 26px 26px; min-height: 230px;
+    background: linear-gradient(160deg, rgba(0, 229, 255, .06), rgba(255, 43, 214, .03) 60%, transparent);
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s;
+    transform-style: preserve-3d;
+    overflow: hidden;
   }
-  .tl-role{font-weight:600;font-size:1.02rem;}
-  .tl-date{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.78rem;
-    color:var(--muted);
-    white-space:nowrap;
+  .card::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, .14), transparent 60%);
+    opacity: 0; transition: opacity .3s;
   }
-  .tl-org{
-    color:var(--muted);
-    font-size:0.92rem;
-    margin:0 0 10px;
+  .card:hover { border-color: var(--cyan); box-shadow: 0 10px 40px rgba(0, 229, 255, .12); }
+  .card:hover::before { opacity: 1; }
+  .card .idx { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .card h3 { font-size: 26px; margin: 10px 0 8px; }
+  .card p { color: var(--dim); line-height: 1.55; font-size: 15px; }
+  .card .go {
+    font-family: var(--mono); font-size: 13px; color: var(--cyan); margin-top: 22px;
+    display: inline-flex; align-items: center; gap: 8px;
   }
-  .tl-item ul{margin:0 0 10px;padding-left:18px;}
-  .tl-item li{margin-bottom:5px;font-size:0.94rem;}
-  .tl-stack{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.74rem;
-    color:var(--muted);
-    line-height:1.7;
+  .card .go svg { transition: translate .25s; }
+  .card:hover .go svg { translate: 4px 0; }
+  .card .corner { position: absolute; width: 14px; height: 14px; border: 2px solid var(--cyan); }
+  .card .corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .card .corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-color: var(--mag); }
+
+  /* ---------- socials ---------- */
+  .socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 56px; }
+  .social {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px; border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 14px; color: var(--dim);
+    transition: color .2s, border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .social svg { width: 18px; height: 18px; fill: currentColor; }
+  .social:hover { color: var(--ink); border-color: var(--mag); box-shadow: 0 0 18px rgba(255, 43, 214, .25); transform: translateY(-2px); }
+
+  footer {
+    position: relative; z-index: 2; text-align: center; padding: 30px 20px 40px;
+    font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: .08em;
+    border-top: 1px solid var(--line);
   }
 
-  /* ---------- Skills ---------- */
-  .skill-group{margin-bottom:18px;}
-  .skill-group h3{
-    font-size:0.85rem;
-    font-weight:600;
-    margin:0 0 10px;
-    color:var(--muted);
-  }
-  .tags{display:flex;flex-wrap:wrap;gap:8px;}
-  .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.76rem;
-    padding:5px 10px;
-    border:1px solid var(--line);
-    border-radius:4px;
-    color:var(--ink);
-    background:var(--surface);
-  }
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .card.reveal { transition: opacity .8s ease, transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 
-  /* ---------- Certs / Education ---------- */
-  .flat-list{list-style:none;margin:0;padding:0;}
-  .flat-list li{
-    display:flex;
-    justify-content:space-between;
-    gap:16px;
-    padding:12px 0;
-    border-bottom:1px solid var(--line);
-    font-size:0.95rem;
+  @media (max-width: 820px) {
+    .hero-inner { grid-template-columns: 1fr; justify-items: start; }
+    .avatar { margin: 22px 0 0 22px; --w: min(62vw, 240px); }
+    .cards { grid-template-columns: 1fr; }
+    header nav a.hide-sm { display: none; }
   }
-  .flat-list li:last-child{border-bottom:0;}
-  .flat-list .meta{color:var(--muted);font-size:0.86rem;font-family:'IBM Plex Mono', monospace;white-space:nowrap;}
-
-  /* ---------- Contact ---------- */
-  .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;}
-  .contact-row a{
-    font-size:0.92rem;
-    padding:9px 16px;
-    border:1px solid var(--line);
-    border-radius:4px;
-    color:var(--ink);
-  }
-  .contact-row a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
-  .contact-row a.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .contact-row a.primary:hover{opacity:0.9;color:#fff;}
-
-  footer{
-    border-top:1px solid var(--line);
-    padding-top:22px;
-    font-size:0.8rem;
-    color:var(--muted);
-  }
-
-  @media (max-width:860px){
-    .layout{flex-direction:column;}
-    .sidebar{
-      display:none;
-    }
-    .mobile-bar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      position:sticky;
-      top:0;
-      z-index:10;
-      background:var(--bg);
-      border-bottom:1px solid var(--line);
-      padding:16px 20px;
-    }
-    .mb-id{
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-    .mb-avatar{
-      width:32px;
-      height:32px;
-      border-radius:50%;
-      object-fit:cover;
-      border:1px solid var(--line);
-      display:block;
-    }
-    .mobile-bar .mb-name{
-      font-family:'Space Grotesk', sans-serif;
-      font-weight:700;
-      font-size:1.05rem;
-    }
-    .mobile-bar button{
-      font-family:'IBM Plex Mono', monospace;
-      font-size:0.75rem;
-      background:none;
-      border:1px solid var(--line);
-      border-radius:4px;
-      padding:6px 10px;
-      color:var(--ink);
-    }
-    main{padding:36px 22px 60px;}
-    .hero h1{max-width:none;}
-    .stats{gap:22px;}
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="mobile-bar">
-  <span class="mb-id">
-    <img class="mb-avatar" src="img/headshot.jpg" alt="Portrait of Sudharshan Reddyam" width="32" height="32">
-    <span class="mb-name">Sudharshan Reddyam</span>
-  </span>
-  <button id="themeToggleMobile" type="button">Theme</button>
+<div class="layers" aria-hidden="true">
+  <div class="layer" data-depth="0.08"><canvas id="stars"></canvas></div>
+  <div class="layer glow" data-depth="0.2"></div>
+  <div class="layer shapes" data-depth="0.45"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="layer grid-wrap" data-depth="-0.15"><div class="grid"></div></div>
 </div>
+<div class="scan" aria-hidden="true"></div>
 
-<div class="layout">
+<header>
+  <a class="brand" href="#top">sreddyam<b>.</b>com</a>
+  <nav aria-label="Primary">
+    <a href="https://portfolio.sreddyam.com/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="https://portfolio.sreddyam.com/" target="_blank" rel="noopener">Portfolio</a>
+    <a href="works.html">Works</a>
+    <a class="hide-sm" href="#connect">Connect</a>
+  </nav>
+</header>
 
-  <aside class="sidebar" aria-label="Primary">
-    <img class="sb-avatar" src="img/headshot.jpg" alt="Portrait of Sudharshan Reddyam" width="76" height="76">
-    <div class="sb-name">Sudharshan Reddyam</div>
-    <p class="sb-role">Full Stack Engineering Leader<br>Frisco, TX</p>
-    <hr class="sb-accent-rule">
-    <ul class="sb-nav" id="sideNav">
-      <li><a href="#summary"><span class="idx">01</span>Summary</a></li>
-      <li><a href="#experience"><span class="idx">02</span>Experience</a></li>
-      <li><a href="#skills"><span class="idx">03</span>Skills</a></li>
-      <li><a href="#credentials"><span class="idx">04</span>Credentials</a></li>
-      <li><a href="#contact"><span class="idx">05</span>Contact</a></li>
-    </ul>
-    <div class="sb-contact">
-      <a href="mailto:sudharshan.ui@gmail.com">sudharshan.ui@gmail.com</a>
-      <a href="https://linkedin.com/in/sudharshanredyam" target="_blank" rel="noopener">linkedin.com/in/sudharshanredyam</a>
-      <a href="https://github.com/sudharshanreddyam" target="_blank" rel="noopener">github.com/sudharshanreddyam</a>
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="avatar reveal" data-tilt>
+        <div class="ring"></div>
+        <div class="ring b"></div>
+        <div class="photo">
+          <img src="img/photo.jpg" alt="Sudharshan Reddyam" width="800" height="1200">
+        </div>
+        <span class="tag">// SREDDYAM</span>
+      </div>
+
+      <div>
+        <div class="kicker reveal d1">HELLO WORLD / DALLAS, TX</div>
+        <h1 class="reveal d2"><span class="glitch" data-text="Sudharshan">Sudharshan</span><br><span class="grad">Reddyam</span></h1>
+        <p class="bio reveal d3">
+          I'm a <s>coder</s> <s>developer</s> <strong class="vibe">mostly vibe coder now.</strong>
+          I like turning ideas into things people can actually use, and these days I build them hand in hand with AI.
+        </p>
+        <div class="typed reveal d3" id="typed" aria-hidden="true"></div>
+        <div class="cta reveal d4">
+          <a class="btn" href="https://portfolio.sreddyam.com/resume.pdf" target="_blank" rel="noopener">&gt; resume.pdf</a>
+          <a class="btn alt" href="https://portfolio.sreddyam.com/" target="_blank" rel="noopener">&gt; portfolio</a>
+          <a class="btn" href="works.html">&gt; works</a>
+        </div>
+      </div>
     </div>
-    <button class="theme-toggle" id="themeToggleDesktop" type="button">Switch to light</button>
-  </aside>
+    <a class="scroll-hint" href="#explore" aria-label="Scroll to explore"><span>SCROLL</span><i></i></a>
+  </section>
 
-  <main>
-    <section class="hero" id="top">
-      <h1>Building the software that runs real systems, and the teams that build it.</h1>
-      <p class="lede">13+ years designing, building and scaling web platforms across frontend, backend and cloud — from leading an 8-engineer frontend team to architecting real-time, event-driven systems at Fidelity, Google and Ericsson.</p>
-      <div class="stats">
-        <div class="stat"><span class="n">13+</span><span class="l">years in engineering</span></div>
-        <div class="stat"><span class="n">8</span><span class="l">engineers led directly</span></div>
-        <div class="stat"><span class="n">12</span><span class="l">companies &amp; platforms shipped</span></div>
-        <div class="stat"><span class="n">React / Angular / Node</span><span class="l">primary stack</span></div>
+  <section class="explore" id="explore">
+    <div class="wrap">
+      <div class="label reveal">// EXPLORE</div>
+      <h2 class="reveal d1">Where to next?</h2>
+
+      <div class="cards">
+        <a class="card reveal d1" data-tilt href="https://portfolio.sreddyam.com/resume.pdf" target="_blank" rel="noopener">
+          <span class="corner tl"></span><span class="corner br"></span>
+          <div>
+            <div class="idx">01</div>
+            <h3>Resume</h3>
+            <p>Experience, skills and certifications in one PDF.</p>
+          </div>
+          <span class="go">open resume
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="card reveal d2" data-tilt href="https://portfolio.sreddyam.com/" target="_blank" rel="noopener">
+          <span class="corner tl"></span><span class="corner br"></span>
+          <div>
+            <div class="idx">02</div>
+            <h3>Portfolio</h3>
+            <p>How I build: architecture, stack and the path that got me here.</p>
+          </div>
+          <span class="go">view portfolio
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="card reveal d3" data-tilt href="works.html">
+          <span class="corner tl"></span><span class="corner br"></span>
+          <div>
+            <div class="idx">03</div>
+            <h3>Works</h3>
+            <p>A showcase of things I've built and shipped.</p>
+          </div>
+          <span class="go">see works
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
-    </section>
 
-    <section id="summary">
-      <div class="section-head"><h2>Summary</h2><div class="rule"></div></div>
-      <div class="summary">
-        <p>Full stack engineering leader with experience designing, building, and scaling web platforms across frontend, backend, and cloud layers. Directed a frontend development team of 8 engineers at Walmart, served as Technical Lead and resource manager owning end-to-end frontend architecture at Google, and mentored engineers across multiple organizations — coaching career growth and certifications — while remaining a hands-on individual contributor in architecture, code, and delivery. Contributes to technical design and architecture proposals across teams, and profiles and optimizes application performance with Lighthouse and Angular DevTools. Deep expertise in TypeScript, React, and Angular on the frontend, paired with Node.js, Java Spring Boot, and Micronaut backend systems, RESTful/GraphQL APIs, and event-driven, real-time architectures — Kafka, SQS, Artemis, WebSocket, RabbitMQ — that connect user-facing applications to distributed and third-party systems. Enforces delivery quality through policy-as-code governance (OPA), automated end-to-end coverage (Playwright), and full-stack observability (OpenTelemetry, Grafana, Datadog, Splunk), including defining code-quality and review standards for AI-assisted development with GitHub Copilot and MCP-based tooling. Comfortable partnering closely with product, backend, and infrastructure teams, driving the full software development lifecycle in Agile/Scrum environments.</p>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="section-head"><h2>Experience</h2><div class="rule"></div></div>
-      <div class="timeline">
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Full Stack Engineer — Technical Lead Contributor</span><span class="tl-date">Oct 2023 — Present</span></div>
-          <p class="tl-org">Fidelity Investments, Frisco, TX</p>
-          <ul>
-            <li>Hands-on technical lead on enterprise applications, architecting solutions in Angular 19 and an NX monorepo while guiding frontend standards for the team.</li>
-            <li>Architected an event-driven ingestion pipeline on Java Micronaut services on AWS EKS: events from Salesforce, SQS, Artemis, and Kafka are consumed, forwarded through internal queues to downstream Micronaut services, and persisted through a CRUD API layer.</li>
-            <li>Enforced policy-as-code (OPA) in delivery pipelines and built end-to-end UI coverage with Playwright, turning manual review gates into automated, enforced standards.</li>
-            <li>Instrumented services with OpenTelemetry and built tracing/performance dashboards in Grafana, Datadog, and Splunk for real-time production observability.</li>
-            <li>Defined code-quality and governance gates — including review and coverage standards for AI-assisted code generated with GitHub Copilot and MCP-based tooling.</li>
-            <li>Built GraphQL APIs and NestJS/Spring Boot services for B2B partner integrations; stood up Jenkins/Groovy CI/CD pipelines across the SDLC.</li>
-          </ul>
-          <p class="tl-stack">Angular 19 · NX Monorepo · Java · Micronaut · Spring Boot · NestJS · GraphQL · AWS EKS · Kafka · SQS · Artemis · OPA · Playwright · OpenTelemetry · Grafana · Datadog · Splunk · Jenkins · GitHub Copilot · MCP</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Senior Software Engineer — Full Stack</span><span class="tl-date">Apr 2023 — Sep 2023</span></div>
-          <p class="tl-org">American Tire Distributors, Charlotte, NC</p>
-          <ul>
-            <li>Owned architecture for Angular 14+ applications on a Java Spring Boot backend, end to end.</li>
-            <li>Raised code quality through Jest/JUnit test coverage and enforced clean-code practices via review and mentoring.</li>
-          </ul>
-          <p class="tl-stack">Angular 14+ · Java · Spring Boot · REST · Jest · JUnit · AWS</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Technical Lead Engineer</span><span class="tl-date">Oct 2020 — Mar 2023</span></div>
-          <p class="tl-org">Google, Flow Maker Project</p>
-          <ul>
-            <li>Served as Technical Lead and resource manager for the frontend team, owning end-to-end frontend architecture decisions and allocating engineering resources across sprints.</li>
-            <li>Built enterprise-scale Angular applications with NgRx state management for large, long-lived codebases.</li>
-            <li>Partnered on architecture and technical design for new features, contributing to design proposals reviewed with backend and platform teams.</li>
-            <li>Profiled and optimized frontend performance using Lighthouse and Angular DevTools, addressing load-time and rendering bottlenecks.</li>
-            <li>Designed Node.js/Express microservices on Docker and Kubernetes with RabbitMQ for async service communication.</li>
-            <li>Mentored engineers on the team, coaching career growth and encouraging relevant certifications.</li>
-          </ul>
-          <p class="tl-stack">Angular · NgRx · Node.js · Docker · Kubernetes · RabbitMQ · Kafka · AWS · Lighthouse · Angular DevTools</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Oct 2019 — Sep 2020</span></div>
-          <p class="tl-org">Google, BizApps Project</p>
-          <ul>
-            <li>Designed Node.js/Express microservices and configured AWS Lambda/API Gateway for serverless request handling.</li>
-          </ul>
-          <p class="tl-stack">Angular · TypeScript · Node.js · AWS Lambda · API Gateway</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Dec 2018 — Sep 2019</span></div>
-          <p class="tl-org">Ericsson MediaKind, TV Platforms &amp; Media</p>
-          <ul>
-            <li>Implemented SSO/JWT authentication and closed CSRF/XSS/DOS vulnerabilities on media platform applications.</li>
-          </ul>
-          <p class="tl-stack">TypeScript · Node.js · Backbone.js · Sass</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Senior Software Engineer</span><span class="tl-date">Nov 2016 — Nov 2018</span></div>
-          <p class="tl-org">bwin.com</p>
-          <ul>
-            <li>Architected integration patterns for a casino gaming platform, bringing multiple third-party games onto the host platform over persistent WebSocket connections.</li>
-          </ul>
-          <p class="tl-stack">AngularJS · Node.js · WebSocket</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Senior Software Engineer — Lead Developer</span><span class="tl-date">Jan 2017 — Sep 2017</span></div>
-          <p class="tl-org">pobyt.co</p>
-          <ul>
-            <li>Architected and built a hotel-booking mobile app end to end, integrating Maps, push notifications and multiple payment gateways.</li>
-          </ul>
-          <p class="tl-stack">Ionic 2 · Angular 2 · TypeScript · Firebase</p>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-head"><span class="tl-role">Project Lead</span><span class="tl-date">Apr 2012 — Sep 2015</span></div>
-          <p class="tl-org">Walmart, E-Survey Platform</p>
-          <ul>
-            <li>Led a frontend development team of 8 engineers, owning sprint priorities, resource allocation and release quality.</li>
-            <li>Delivered an enterprise survey platform on the Dimensions framework supporting business-intelligence workflows.</li>
-          </ul>
-          <p class="tl-stack">jQuery · Dimensions · CI/CD</p>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="section-head"><h2>Skills</h2><div class="rule"></div></div>
-
-      <div class="skill-group">
-        <h3>Leadership &amp; architecture</h3>
-        <div class="tags">
-          <span class="tag">Technical Leadership</span><span class="tag">Resource Management</span>
-          <span class="tag">Architecture &amp; Design Proposals</span><span class="tag">Engineer Mentorship</span>
+      <div id="connect">
+        <div class="label reveal" style="margin-top:80px">// CONNECT</div>
+        <div class="socials">
+          <a class="social reveal d1" href="https://github.com/sudharshanreddyam" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub</a>
+          <a class="social reveal d2" href="https://www.linkedin.com/in/sudharshanredyam" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn</a>
+          <a class="social reveal d3" href="https://x.com/SReddyam" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>
+            X</a>
+          <a class="social reveal d4" href="https://medium.com/@sudharshan.ui" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.52-6.42 3.38-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12Z"/></svg>
+            Medium</a>
         </div>
       </div>
-      <div class="skill-group">
-        <h3>Performance</h3>
-        <div class="tags">
-          <span class="tag">Lighthouse</span><span class="tag">Angular DevTools</span>
-          <span class="tag">Load-time &amp; Rendering Optimization</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Frontend</h3>
-        <div class="tags">
-          <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Angular 19</span>
-          <span class="tag">RxJS</span><span class="tag">NgRx</span><span class="tag">Redux Toolkit</span>
-          <span class="tag">Tailwind CSS</span><span class="tag">SCSS</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Backend</h3>
-        <div class="tags">
-          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">NestJS</span>
-          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Micronaut</span>
-          <span class="tag">GraphQL</span><span class="tag">REST APIs</span><span class="tag">Microservices</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Event-driven &amp; messaging</h3>
-        <div class="tags">
-          <span class="tag">Kafka</span><span class="tag">Amazon SQS</span><span class="tag">Apache Artemis</span>
-          <span class="tag">Salesforce Platform Events</span><span class="tag">WebSocket</span><span class="tag">RabbitMQ</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Data &amp; cloud</h3>
-        <div class="tags">
-          <span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">AWS EKS</span>
-          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Firebase</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Policy-as-code &amp; governance</h3>
-        <div class="tags">
-          <span class="tag">OPA (Open Policy Agent)</span><span class="tag">Conftest</span><span class="tag">CI/CD policy gates</span>
-          <span class="tag">Code-quality enforcement</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Observability</h3>
-        <div class="tags">
-          <span class="tag">OpenTelemetry</span><span class="tag">Grafana</span><span class="tag">Datadog</span>
-          <span class="tag">Splunk</span><span class="tag">Distributed tracing</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Testing &amp; delivery</h3>
-        <div class="tags">
-          <span class="tag">Playwright</span><span class="tag">Jest</span><span class="tag">Cypress</span>
-          <span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Agile / Scrum</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>AI-assisted engineering</h3>
-        <div class="tags">
-          <span class="tag">GitHub Copilot</span><span class="tag">MCP (Model Context Protocol)</span>
-          <span class="tag">AI-code review standards</span><span class="tag">Coverage-based verification</span>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <section id="credentials">
-      <div class="section-head"><h2>Credentials</h2><div class="rule"></div></div>
-      <ul class="flat-list">
-        <li><span>Graph Developer — Associate</span></li>
-        <li><span>Architecting with Google Compute Engine</span></li>
-        <li><span>Oracle Certified Java Professional</span></li>
-        <li><span>Bachelor of Technology, Jawaharlal Nehru Technological University</span><span class="meta">2011</span></li>
-      </ul>
-    </section>
-
-    <section id="contact">
-      <div class="section-head"><h2>Contact</h2><div class="rule"></div></div>
-      <p style="color:var(--muted);max-width:60ch;">Open to full stack and engineering-leadership roles. The fastest way to reach me is email.</p>
-      <div class="contact-row">
-        <a class="primary" href="mailto:sudharshan.ui@gmail.com">Email me</a>
-        <a href="https://linkedin.com/in/sudharshanredyam" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/sudharshanreddyam" target="_blank" rel="noopener">GitHub</a>
-        <a href="resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
-      </div>
-    </section>
-
-    <footer>
-      © <span id="year"></span> Sudharshan Reddyam. Built by hand, hosted on GitHub Pages.
-    </footer>
-  </main>
-</div>
+<footer>© <span id="yr">2026</span> Sudharshan Reddyam · built with HTML, CSS &amp; a little JS</footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Theme toggle. Dark is the page default; "light" is the only explicit
-  // override, persisted per-viewer only (safe no-op if storage is blocked).
-  function applyTheme(mode){
-    if(mode === 'light'){
-      document.documentElement.setAttribute('data-theme', 'light');
-    } else {
-      document.documentElement.removeAttribute('data-theme');
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Starfield
+  const c = document.getElementById('stars'), x = c.getContext('2d');
+  let stars = [], W, H;
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 5000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .2,
+      t: Math.random() * Math.PI * 2, s: Math.random() * .02 + .005,
+      h: Math.random() < .15 ? (Math.random() < .5 ? '0,229,255' : '255,43,214') : '230,241,255'
+    }));
+  }
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      s.t += s.s;
+      x.fillStyle = `rgba(${s.h},${.35 + Math.sin(s.t) * .35})`;
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
     }
-    var label = mode === 'light' ? 'Switch to dark' : 'Switch to light';
-    var btn1 = document.getElementById('themeToggleDesktop');
-    if(btn1) btn1.textContent = label;
+    if (!reduce) requestAnimationFrame(draw);
   }
-  function currentMode(){
-    try { return localStorage.getItem('theme'); } catch(e){ return null; }
-  }
-  function toggleTheme(){
-    var mode = currentMode();
-    var next = mode === 'light' ? null : 'light';
-    try {
-      if(next){ localStorage.setItem('theme', next); } else { localStorage.removeItem('theme'); }
-    } catch(e){}
-    applyTheme(next);
-  }
-  try { applyTheme(currentMode()); } catch(e){}
-  var dBtn = document.getElementById('themeToggleDesktop');
-  var mBtn = document.getElementById('themeToggleMobile');
-  if(dBtn) dBtn.addEventListener('click', toggleTheme);
-  if(mBtn) mBtn.addEventListener('click', toggleTheme);
+  size(); draw(); addEventListener('resize', size);
 
-  // Active nav highlight
-  var sections = ['summary','experience','skills','credentials','contact'].map(function(id){
-    return document.getElementById(id);
+  if (reduce) return;
+
+  // Multi-layer parallax: scroll + pointer
+  const layers = [...document.querySelectorAll('.layer')];
+  let sy = scrollY, mx = 0, my = 0, cx = 0, cy = 0;
+  addEventListener('scroll', () => { sy = scrollY; }, { passive: true });
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+  }, { passive: true });
+  (function loop() {
+    cx += (mx - cx) * .06; cy += (my - cy) * .06;
+    for (const l of layers) {
+      const d = parseFloat(l.dataset.depth);
+      l.style.transform = `translate3d(${-cx * d * 120}px, ${-sy * d + -cy * d * 120}px, 0)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // 3D tilt + spotlight on cards and avatar
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(800px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 10}deg)`;
+      el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
-  var links = Array.prototype.slice.call(document.querySelectorAll('#sideNav a'));
-  function onScroll(){
-    var pos = window.scrollY + 120;
-    var activeId = sections[0] ? sections[0].id : null;
-    sections.forEach(function(sec){
-      if(sec && sec.offsetTop <= pos) activeId = sec.id;
-    });
-    links.forEach(function(a){
-      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
-    });
-  }
-  document.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-</script>
 
+  // Typed status line
+  const lines = ['> idea → prompt → ship', '> pair-building with AI', '> shipping side projects', '> still curious, always building'];
+  const out = document.getElementById('typed');
+  let li = 0, ci = 0, del = false;
+  (function type() {
+    const s = lines[li];
+    out.textContent = s.slice(0, ci);
+    if (!del && ci < s.length) ci++;
+    else if (!del) { del = true; return setTimeout(type, 1600); }
+    else if (ci > 0) ci--;
+    else { del = false; li = (li + 1) % lines.length; }
+    setTimeout(type, del ? 30 : 60);
+  })();
+})();
+</script>
 </body>
 </html>
